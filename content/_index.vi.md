@@ -7,25 +7,22 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Văn A
+&emsp; **Họ và tên:** Bùi Nguyễn Nhật Minh
 
-&emsp; **Số điện thoại:** 0989888999
+&emsp; **Số điện thoại:** 0778651265
 
-&emsp; **Email:** Anguyenvan@gmail.com
+&emsp; **Email:** buiharry21012003@gmail.com
+&emsp; **Trường:** Trường Đại Học FPT TPHCM
 
-&emsp; **Trường:** Đại học Sư phạm Kỹ thuật TP.HCM
+&emsp; **Ngành:** Kỹ thuật phần mềm
 
-&emsp; **Ngành:** Công nghệ thông tin
+&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Việt Nam
 
-&emsp; **Lớp:** AWS082025
+&emsp; **Vị trí thực tập:** Backend Intern - First Cloud AI Journey 2026
 
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+&emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
-
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
-
-![Ảnh đại diện của bạn](/images/avatar.png)
+<img src="/images/nhatminh.jpg?v=2&width=220px" alt="Ảnh đại diện của bạn" style="width: 220px; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); margin: 1.5rem auto; display: block;">
 
 
 

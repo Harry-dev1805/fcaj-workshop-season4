@@ -1,57 +1,32 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 8: Infrastructure as Code (CloudFormation, AWS CDK, SAM) & CI/CD Pipelines
 
 ### Week 8 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Automate repeatable AWS infrastructure provisioning using Infrastructure as Code (CloudFormation, AWS CDK, and AWS SAM).
+* Design end-to-end CI/CD pipelines for automated testing, container/serverless builds, and zero-downtime deployments.
+* Secure CI/CD workflows from GitHub to AWS using OpenID Connect (OIDC) short-lived credentials.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Study AWS CloudFormation: YAML templates (`Parameters`, `Resources`, `Outputs`, intrinsic functions `Ref`/`Fn::Sub`), Stack lifecycle, Change Sets, and Drift Detection <br> - Write and deploy a parameterized VPC + S3 CloudFormation template | 02/11/2026 | 02/11/2026 | <https://000037.awsfcaj.com/> <br> <https://docs.aws.amazon.com/AWSCloudFormation/> |
+| 3 | - Learn AWS CDK (TypeScript/Python) and AWS SAM: L1/L2/L3 Constructs, `cdk bootstrap`, `cdk synth`, `cdk diff`, `cdk deploy`, and `sam local invoke` <br> - Compare declarative templates (CloudFormation/SAM) vs programmatic IaC (AWS CDK) | 03/11/2026 | 03/11/2026 | <https://000038.awsfcaj.com/> <br> <https://000080.awsfcaj.com/> <br> <https://docs.aws.amazon.com/cdk/> <br> <https://docs.aws.amazon.com/serverless-application-model/> |
+| 4 | - Study AWS CI/CD suite: AWS CodeConnections (GitHub integration), AWS CodeBuild (`buildspec.yml`), AWS CodeDeploy (In-place vs Blue/Green & Canary), and AWS CodePipeline <br> - Understand artifact caching and environment promotion (`dev` -> `staging` -> `prod`) | 04/11/2026 | 04/11/2026 | <https://000017.awsfcaj.com/> <br> <https://docs.aws.amazon.com/codepipeline/> |
+| 5 | - Configure GitHub Actions with AWS IAM OIDC Identity Provider (eliminating long-lived IAM Access Keys in GitHub Secrets) <br> - **Practice:** Automate Hugo static site build/deploy and backend unit test + lint checks in GitHub Actions | 05/11/2026 | 05/11/2026 | <https://docs.github.com/actions> |
+| 6 | - **Practice:** Provision an API Gateway + Lambda + DynamoDB stack via AWS CDK (`cdk deploy`) <br> - Test incremental stack updates via `cdk diff`, verify CloudFormation outputs, and clean up all stacks cleanly with `cdk destroy` | 06/11/2026 | 06/11/2026 | <https://000038.awsfcaj.com/> |
 
 ### Week 8 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Replaced manual Console click-ops with repeatable, version-controlled Infrastructure as Code templates using CloudFormation and AWS CDK.
+* Tested local serverless debugging with SAM CLI and safe pre-deployment previews via CloudFormation Change Sets and `cdk diff`.
+* Understood AWS native CI/CD orchestration (`CodeBuild` + `CodeDeploy` + `CodePipeline`) alongside GitHub Actions with OIDC federation for keyless AWS authentication.
+* Successfully provisioned, updated, and torn down an entire serverless backend stack cleanly using `cdk deploy` and `cdk destroy`.

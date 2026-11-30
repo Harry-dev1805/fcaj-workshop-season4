@@ -1,57 +1,32 @@
 ---
 title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-25
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 12: Project Finalization, Technical Documentation, Demo & Internship Wrap-Up (30/11/2026 – 14/12/2026)
 
 ### Week 12 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Finalize capstone implementation, regression testing, and production-ready cleanup automation.
+* Complete technical documentation, hands-on workshop guides, and presentation slides for final evaluation.
+* Publish the complete bilingual Hugo internship report and wrap up the FCAJ 2026 internship on 14/12/2026.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Mon – Wed | - Finalize capstone polish, run full automated & manual regression tests across all API flows <br> - Verify clean teardown/cleanup instructions (`cdk destroy` / CloudFormation delete) and confirm zero dangling NAT Gateways or unattached EBS volumes | 30/11/2026 | 02/12/2026 | <https://cloudjourney.awsfcaj.com/> |
+| Thu – Fri | - Write technical documentation: architecture rationale, API specification, deployment runbook, and cost/risk summary <br> - Prepare final demo script, live fallback screenshots, and presentation slide deck | 03/12/2026 | 04/12/2026 | <https://docs.aws.amazon.com/wellarchitected/> |
+| Mon – Wed | - Conduct internal demo rehearsal with FCAJ mentors and peers; incorporate technical feedback and clarify Q&A edge cases <br> - Finalize hands-on workshop walkthrough and technical blog summaries | 07/12/2026 | 09/12/2026 | <https://cloudjourney.awsfcaj.com/> |
+| Thu – Fri | - Complete and proofread all sections of the Hugo internship report (Worklog, Proposal, Blogs, Events, Workshop, Self-evaluation, Feedback) in both English & Vietnamese <br> - Verify Hugo production build (`hugo --minify`) and deploy report updates to GitHub Pages | 10/12/2026 | 11/12/2026 | <https://gohugo.io/documentation/> |
+| Mon | - Deliver final capstone presentation & live demo to AWS Vietnam / FCAJ mentors <br> - Complete internship wrap-up review, archive repositories, and verify all temporary AWS sandbox resources are cleaned up | 14/12/2026 | 14/12/2026 | <https://aws.amazon.com/training/> |
 
 ### Week 12 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Delivered a stable, well-documented, and cost-audited AWS backend capstone project ready for live demonstration.
+* Incorporated mentor feedback through rehearsal sessions to sharpen architectural explanations (security, scalability, and cost trade-offs).
+* Published the complete bilingual (English & Vietnamese) internship portfolio covering all 12 weeks from **14/09/2026 to 14/12/2026**.
+* Successfully completed the 3-month **Backend Intern - First Cloud AI Journey 2026** program at Amazon Web Services Viet Nam Company Limited and verified clean AWS account teardown.

@@ -1,57 +1,32 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 11: Capstone Implementation, End-to-End Integration & Load Testing
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Finalize the capstone cloud architecture, cost estimation, and Infrastructure as Code modules.
+* Implement and integrate core backend services, authentication, storage, and monitoring end-to-end.
+* Conduct security hardening, load testing, failure simulation, and performance/cost optimization.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Finalize capstone architecture diagram, database schema, REST API contracts, and IAM least-privilege boundaries <br> - Validate monthly infrastructure cost estimate using AWS Pricing Calculator | 23/11/2026 | 23/11/2026 | <https://calculator.aws/> <br> <https://docs.aws.amazon.com/wellarchitected/> |
+| 3 | - Provision core AWS resources using Infrastructure as Code (AWS CDK / CloudFormation) <br> - Implement backend API endpoints, database persistence, Cognito authentication, and async worker integration | 24/11/2026 | 24/11/2026 | <https://docs.aws.amazon.com/cdk/> |
+| 4 | - Perform end-to-end integration testing between frontend, API Gateway/ALB, backend compute, and storage/database layers <br> - Harden security: tighten CORS & Security Groups, move secrets to Secrets Manager, verify private subnet isolation | 25/11/2026 | 25/11/2026 | <https://cloudjourney.awsfcaj.com/3-optimize/> |
+| 5 | - Run load & latency tests against key API endpoints; monitor CloudWatch metrics, X-Ray traces, and DynamoDB/RDS utilization <br> - Simulate edge failure cases (invalid JWTs, payload validation errors, SQS DLQ retries) and tune timeouts/memory | 26/11/2026 | 26/11/2026 | <https://docs.aws.amazon.com/cloudwatch/> |
+| 6 | - Resolve integration bugs discovered during stress testing and verify CloudWatch Alarms trigger properly <br> - Conduct a billing/cost audit in AWS Cost Explorer and prepare staging environment for pre-demo review | 27/11/2026 | 27/11/2026 | <https://docs.aws.amazon.com/cost-management/> |
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Deployed a complete, reproducible cloud backend environment via Infrastructure as Code with verified IAM least-privilege policies.
+* Completed full end-to-end integration across authentication, API routing, persistence, and asynchronous processing layers.
+* Identified and resolved latency bottlenecks and error-handling edge cases using CloudWatch Logs Insights and X-Ray traces.
+* Confirmed cost efficiency against AWS Pricing Calculator estimates and prepared a stable staging environment for Week 12 evaluation.

@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-10-12
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Tuần 5: Cơ sở dữ liệu quan hệ & NoSQL (RDS, Aurora, DynamoDB, ElastiCache)
 
 ### Mục tiêu tuần 5:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Nắm vững dịch vụ cơ sở dữ liệu quan hệ được quản lý trên AWS (Amazon RDS & Amazon Aurora), gồm cơ chế Multi-AZ và Read Replica.
+* Thành thạo thiết kế bảng NoSQL trên Amazon DynamoDB (Partition Key, Sort Key, GSI/LSI và chế độ tính phí).
+* Hiểu chiến lược bộ nhớ đệm với Amazon ElastiCache và quản lý kết nối bằng RDS Proxy.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Học Amazon RDS: PostgreSQL/MySQL, DB Subnet Group, Parameter Group <br> - Phân biệt Multi-AZ (đồng bộ dự phòng HA) và Read Replica (bất đồng bộ mở rộng đọc), cơ chế Backup & Snapshot | 12/10/2026 | 12/10/2026 | <https://000005.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/rds/> |
+| 3 | - Tìm hiểu kiến trúc Amazon Aurora: nhân bản lưu trữ 6 bản trên 3 AZ, Aurora Serverless v2, Global Database <br> - Tìm hiểu RDS Proxy để gom kết nối (connection pooling) cho backend Serverless | 13/10/2026 | 13/10/2026 | <https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/> |
+| 4 | - Học Amazon DynamoDB: Partition Key & Sort Key, chế độ Provisioned (RCU/WCU) vs On-Demand, LSI vs GSI, DynamoDB Streams, TTL <br> - Thực hành thiết kế khóa truy vấn theo access pattern và tránh Full Table Scan | 14/10/2026 | 14/10/2026 | <https://000060.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/dynamodb/> |
+| 5 | - Tìm hiểu Amazon ElastiCache (Redis/Valkey vs Memcached): mô hình Cache-Aside, Write-Through, lưu session & rate-limit <br> - Tổng quan AWS Database Migration Service (DMS) để chuyển đổi CSDL lên AWS | 15/10/2026 | 15/10/2026 | <https://000061.awsfcaj.com/vi/> <br> <https://000043.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/elasticache/> |
+| 6 | - **Thực hành:** Triển khai RDS PostgreSQL trong private subnet chỉ mở Security Group cho tầng backend <br> - Kết nối qua SSM port-forwarding/EC2, tạo bảng DynamoDB có GSI và thực hiện truy vấn CRUD bằng AWS CLI & SDK | 16/10/2026 | 16/10/2026 | <https://000005.awsfcaj.com/vi/> <br> <https://000060.awsfcaj.com/vi/> |
 
 ### Kết quả đạt được tuần 5:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Triển khai thành công Amazon RDS PostgreSQL nằm hoàn toàn trong private subnet và kiểm thử kết nối an toàn từ backend.
+* Nắm rõ khác biệt giữa Multi-AZ và Read Replica, đồng thời hiểu vai trò của RDS Proxy giúp Lambda không làm cạn kiệt connection của DB.
+* Thiết kế được cấu trúc khóa DynamoDB và Global Secondary Index (GSI) tối ưu cho truy vấn độ trễ thấp (single-digit millisecond).
+* Biết cách áp dụng Amazon ElastiCache (Redis/Valkey) theo mô hình Cache-Aside để giảm tải đọc cho CSDL chính.

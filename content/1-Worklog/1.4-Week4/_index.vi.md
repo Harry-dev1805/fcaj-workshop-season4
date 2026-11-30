@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-10-05
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Tuần 4: Dịch vụ lưu trữ AWS (S3, EBS, EFS) & Kết nối Hybrid
 
 ### Mục tiêu tuần 4:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Nắm vững dịch vụ lưu trữ đối tượng Amazon S3, các tầng lưu trữ (Storage Classes), vòng đời dữ liệu và cơ chế bảo mật.
+* So sánh chính xác Block Storage (EBS), Shared File Storage (EFS) và Object Storage (S3) cho từng bài toán backend.
+* Tìm hiểu các phương án kết nối Hybrid (Site-to-Site VPN, Direct Connect) và cơ chế đồng bộ dữ liệu S3 Replication.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Học kiến thức Amazon S3: Bucket, Object Key, Metadata, tính nhất quán và Versioning <br> - So sánh các S3 Storage Classes (Standard, Standard-IA, Intelligent-Tiering, Glacier) và cấu hình Lifecycle Policy | 05/10/2026 | 05/10/2026 | <https://000057.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/s3/> |
+| 3 | - Tìm hiểu bảo mật S3: Bucket Policy, Block Public Access, Presigned URL, CORS, mã hóa (`SSE-S3`, `SSE-KMS`) <br> - Thực hành upload/sync dữ liệu và tạo Presigned URL bằng AWS CLI & SDK | 06/10/2026 | 06/10/2026 | <https://000069.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/s3/> |
+| 4 | - So sánh Amazon EBS (block đơn AZ), Amazon EFS (NFS đa AZ chuẩn POSIX) và Instance Store <br> - **Thực hành:** Tạo Amazon EFS và mount đồng thời vào 2 máy chủ EC2 ở 2 AZ khác nhau để chia sẻ file | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/efs/> |
+| 5 | - Học S3 Cross-Region Replication (CRR), Same-Region Replication (SRR) và S3 Event Notifications <br> - Tổng quan kết nối Hybrid: AWS Site-to-Site VPN, AWS Direct Connect và AWS Storage Gateway | 08/10/2026 | 08/10/2026 | <https://000024.awsfcaj.com/vi/> <br> <https://cloudjourney.awsfcaj.com/vi/> |
+| 6 | - **Thực hành:** Triển khai Static Website trên S3 private kết hợp CloudFront OAC <br> - Cấu hình S3 Lifecycle rule tự động chuyển class/xóa object cũ và dọn dẹp tài nguyên lab | 09/10/2026 | 09/10/2026 | <https://000057.awsfcaj.com/vi/> <br> <https://000094.awsfcaj.com/vi/> |
 
 ### Kết quả đạt được tuần 4:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Biết cách tối ưu chi phí lưu trữ S3 bằng Versioning kết hợp Lifecycle Rule chuyển đổi dữ liệu cũ sang tầng lưu trữ rẻ hơn.
+* Triển khai được luồng upload/tải file an toàn qua Presigned URL và Bucket Policy chặt chẽ mà không cần mở public S3 bucket.
+* Thực hành mount thành công EFS trên nhiều EC2 khác AZ để chia sẻ dữ liệu đồng bộ theo thời gian thực.
+* Nắm rõ tiêu chí lựa chọn giữa S3, EBS và EFS trong kiến trúc backend thực tế cũng như cách bảo mật static frontend bằng CloudFront OAC.

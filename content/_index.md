@@ -8,30 +8,21 @@ chapter: false
     
 # Internship Report
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
 ### Student Information:
-&emsp; **Full Name:** Nguyen Van A
 
-&emsp; **Phone Number:** 0989888999 
+| Information | Details |
+| :--- | :--- |
+| **Full Name** | Bùi Nguyễn Nhật Minh |
+| **Phone Number** | 0778651265 |
+| **Email** | buiharry21012003@gmail.com |
+| **University** | FPT University |
+| **Major** | Software Engineering |
+| **Internship Company** | Amazon Web Services Viet Nam Company Limited |
+| **Internship Position** | Backend Intern - First Cloud AI Journey 2026 |
+| **Internship Duration** | From 14/09/2026 to 14/12/2026 |
 
-&emsp; **Email:** Anguyenvan@gmail.com
 
-&emsp; **University:** Ho Chi Minh City University of Technology and Education
-
-&emsp; **Major:** Information Technology
-
-&emsp; **Class:** AWS082025
-
-&emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
-
-&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
-
-&emsp; **Internship Duration:** From 12/08/2025 to 12/11/2025
-
-![Your profile picture](/images/avatar.png)
+<img src="/images/nhatminh.jpg?v=2&width=220px" alt="Your profile picture" style="width: 220px; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); margin: 1.5rem auto; display: block;">
 
 ### Report Content
 

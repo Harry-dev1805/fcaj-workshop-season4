@@ -1,31 +1,34 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-11-30
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+# Deploying Student Flea Market on AWS: Serverless & Edge-Secured Architecture
 
-#### Overview
+Welcome to the hands-on deployment workshop for **Student Flea Market** — a Cloud-Native secondhand marketplace built for university students (`student-flea-market-be` on ASP.NET Core 8 + `student-flea-market-fe` on Next.js 16).
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+This workshop guides you through provisioning, securing, automating, testing, and tearing down the AWS infrastructure using **AWS SAM** and **CloudFormation**, while verifying every layer on the **AWS Management Console**.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+### Key Architectural Highlights
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+- **Global Edge Delivery & Origin Protection:** **Amazon CloudFront** serves processed media and acts as the single public entry point for `/api/*` and `/hubs/*`, protected by **AWS WAF** in `us-east-1` and enforced via an `X-Origin-Verify` header.
+- **Direct-to-S3 Media Pipeline:** Browsers upload images directly to a private **Amazon S3** bucket (`raw/`) using 10-minute presigned POST policies; **AWS Lambda** (`ImageProcessor` with Magick.NET) converts uploads into `480px` and `1600px` WebP variants under `processed/`, routing failures to an **Amazon SQS** queue.
+- **Serverless API & External Pooler:** The entire ASP.NET Core 8 backend runs on demand via **AWS Lambda** behind an **Amazon API Gateway HTTP API**, loading secrets at cold start from **AWS Systems Manager Parameter Store** (`SecureString` + KMS) and querying **Supabase PostgreSQL** over its transaction pooler without NAT Gateways.
+- **Optional Realtime Chat Compute:** An optional `realtime` stack deploys the same API container (`linux/arm64`) onto **Amazon ECS Fargate** behind an **Application Load Balancer (ALB)** to serve SignalR `/hubs/chat` during demos, gracefully falling back to REST when disabled to save costs.
+- **Zero-Secret CI/CD Automation:** **GitHub Actions** authenticates via **AWS IAM OIDC** (no static access keys) to test, build, and deploy backend stacks automatically, while **Vercel** deploys the static-exported frontend.
+- **Full Observability & Cost Control:** Centralized logs, error/p99 alarms, **Amazon SNS** email alerts, **AWS CloudTrail** audit logs, **IAM Access Analyzer**, and **AWS Budgets** keep the entire setup inside the Free Tier / credit budget.
 
-#### Content
+### Workshop Structure
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Overview & Architecture](5.1-workshop-overview/)
+2. [Prerequisites](5.2-prerequisites/)
+3. [Media Pipeline & Storage](5.3-media-pipeline/)
+4. [Database, Secrets & Serverless API](5.4-serverless-api/)
+5. [Edge Security with AWS WAF](5.5-edge-security/)
+6. [Optional Realtime Compute (ECS Fargate)](5.6-realtime-compute/)
+7. [CI/CD Automation](5.7-deployment-automation/)
+8. [End-to-End Testing & Monitoring](5.8-end-to-end-testing/)
+9. [Clean Up Resources](5.9-cleanup/)

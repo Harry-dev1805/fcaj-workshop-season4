@@ -1,57 +1,32 @@
 ---
 title: "Week 4 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-05
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 4: AWS Storage Services (S3, EBS, EFS) & Hybrid Connectivity
 
 ### Week 4 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Master Amazon S3 object storage features, storage tiers, lifecycle automation, and security controls.
+* Compare AWS block storage (EBS), shared file storage (EFS), and object storage (S3) for backend workloads.
+* Understand hybrid networking options (Site-to-Site VPN, Direct Connect) and S3 replication strategies.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Study Amazon S3 core concepts: Buckets, Keys, Object Metadata, Consistency model, Versioning <br> - Compare S3 Storage Classes (Standard, Standard-IA, One Zone-IA, Intelligent-Tiering, Glacier Instant/Flexible/Deep Archive) and Lifecycle Policies | 05/10/2026 | 05/10/2026 | <https://000057.awsfcaj.com/> <br> <https://docs.aws.amazon.com/s3/> |
+| 3 | - Deep dive into S3 Security: Bucket Policies, Block Public Access, Presigned URLs, CORS configuration, Server-Side Encryption (`SSE-S3`, `SSE-KMS`) <br> - Practice uploading/syncing assets and generating Presigned URLs via AWS CLI & SDK | 06/10/2026 | 06/10/2026 | <https://000069.awsfcaj.com/> <br> <https://docs.aws.amazon.com/s3/> |
+| 4 | - Compare Amazon EBS (single-AZ block), Amazon EFS (Multi-AZ POSIX NFS), and Instance Store (ephemeral) <br> - **Practice:** Create an EFS file system and mount it simultaneously onto two EC2 instances in different AZs to share uploaded files | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/efs/> |
+| 5 | - Study S3 Cross-Region Replication (CRR) & Same-Region Replication (SRR), S3 Event Notifications <br> - Review Hybrid Connectivity options: AWS Site-to-Site VPN, AWS Direct Connect, and AWS Storage Gateway | 08/10/2026 | 08/10/2026 | <https://000024.awsfcaj.com/> <br> <https://cloudjourney.awsfcaj.com/> |
+| 6 | - **Practice:** Host a static web frontend on private S3 fronted by CloudFront OAC <br> - Configure S3 Lifecycle transition/expiration rules and verify automated object archival & cleanup | 09/10/2026 | 09/10/2026 | <https://000057.awsfcaj.com/> <br> <https://000094.awsfcaj.com/> |
 
 ### Week 4 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Designed cost-efficient S3 storage strategies using Versioning + Lifecycle rules to automatically transition older logs/assets to cheaper storage classes.
+* Implemented secure file upload/download flows using S3 Presigned URLs and strict Bucket Policies without making buckets public.
+* Successfully mounted an Amazon EFS shared filesystem across multiple AZs and verified real-time concurrent file synchronization between backend instances.
+* Built a secure static website hosting setup (private S3 + CloudFront OAC) and clearly understood when to choose S3 vs EBS vs EFS for backend applications.

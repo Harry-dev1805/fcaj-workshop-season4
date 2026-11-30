@@ -1,126 +1,69 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Smart Plushies for Children
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+### Event Purpose
 
-### Event Objectives
-
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
-
-### Speakers
-
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+**Smart Plushies for Children** (held on **Monday, October 26, 2026**, from **1:30 PM – 3:30 PM** at **EC2 36th Floor, Bitexco Tower, Ho Chi Minh City**) is a hands-on STEM and physical-computing workshop focused on turning ordinary stuffed toys into interactive, responsive smart plushies for children using the **BBC micro:bit V2**, **micro:bit CreateAI**, and **Microsoft MakeCode**.
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### Hardware & Platform Setup (BBC micro:bit V2)
+- Explored the **BBC micro:bit V2** hardware capabilities tailored for soft toys without invasive wiring: built-in **speaker**, **capacitive touch logo**, **accelerometer**, **microphone**, and **5×5 LED matrix**, powered via USB during testing or a compact battery pack when placed inside a plushie.
+- Introduced **micro:bit CreateAI** (`createai.microbit.org`) for collecting labeled accelerometer motion data (`Petting`, `Tapping`, `Resting`) and training lightweight gesture-recognition models alongside **Microsoft MakeCode** (Blocks and JavaScript).
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+#### Designing Interactive Plushie Behaviors
+- Programmed responsive interactions in MakeCode JavaScript so the smart teddy bear reacts naturally to how a child plays with it:
+  - **Petting / stroking the head:** Touching the golden capacitive logo (`input.onLogoEvent(TouchButtonEvent.Touched)`) shows a happy icon and plays a playful `giggle` sound.
+  - **Tapping / knocking the head:** Detecting a sharp `3g` impact (`input.onGesture(Gesture.ThreeG)`) shows a sad expression and plays a `sad` sound.
+  - **Voice greeting ("Hello!"):** Detecting a voice via the onboard microphone (`input.onSound(DetectedSound.Loud)`) scrolls `"HI"` on the LED matrix and responds with a `hello` sound.
 
-#### Transitioning to modern application architecture – Microservices
-
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
-
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
-
-#### Domain-Driven Design (DDD)
-
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
-
-#### Event-Driven Architecture
-
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+#### Hands-On Troubleshooting & Calibration
+- **Firmware flashing workflow:** Verified that clicking **Download** in MakeCode only saves a `.hex` file locally unless paired via **WebUSB** (`Connect device`), or manually dragged onto the `MICROBIT` drive until the rear yellow LED finishes blinking.
+- **Fixing the mic–speaker feedback loop:** Because the micro:bit V2 microphone and speaker sit right next to each other, the toy initially re-triggered itself in an endless audio loop. Resolved by introducing an `isBusy` state flag with a short `basic.pause(...)` cooldown after each sound and raising `input.setSoundThreshold(SoundThreshold.Loud, 160)` to filter out background room noise.
 
 ### Key Takeaways
 
-#### Design Mindset
+#### Embedded Sensors & Edge AI Basics
+- **Sensor mapping matters:** Choosing the right sensor for each physical action (capacitive touch for gentle petting, accelerometer threshold for tapping, microphone loudness threshold for voice cues) makes interactions feel intuitive and reliable.
+- **Data-driven vs rule-based logic:** Seeing both **micro:bit CreateAI** (ML-based motion classification) and direct MakeCode event handlers clarified when simple threshold rules suffice versus when ML gesture training adds flexibility.
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+#### Practical Hardware Debugging
+- **Physical constraints shape code:** Real hardware introduces issues simulators don't show such as speaker-to-mic acoustic feedback, ambient noise sensitivity, and physical placement of the board inside plush fabric so capacitive touch still registers.
+- **State guards prevent race conditions:** Using a simple `isBusy` lock and cooldown period keeps overlapping sensor triggers from colliding.
 
 ### Applying to Work
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+- **Event-driven mindset:** Reinforced how event handlers, debounce/cooldown guards, and clean state flags apply equally to embedded microcontrollers and cloud/IoT backend pipelines.
+- **IoT & edge awareness:** Understanding sensor calibration and noise filtering on edge devices provides better context when designing cloud ingestion and filtering workflows for IoT backends.
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+Participating in the **Smart Plushies for Children** session on October 26, 2026 was a refreshing, hands-on break from purely screen-based cloud labs—bringing together hardware tinkering, quick iteration, and practical problem-solving.
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+#### Hands-on prototyping with micro:bit V2
+- Starting from a blank MakeCode workspace, it was satisfying to test how quickly a compact board could turn a regular teddy bear into an interactive toy that reacts to touch, taps, and voice.
+- Switching between **Blocks** and **JavaScript** in MakeCode made it straightforward to prototype logic quickly and debug sensor parameters cleanly.
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
-
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
+#### Memorable debugging moment
+- One of the most useful moments during the session was figuring out why the plushie kept playing sounds on its own right after flashing the voice-response,code-discovering, the speaker–microphone feedback loop and fixing it with an `isBusy` flag and a higher loudness threshold (`160`).
 
 #### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+- Even small embedded projects require careful attention to physical environment factors (background noise, fabric thickness over the touch sensor, and flashing steps).
+- Testing directly on physical hardware early exposes real edge cases much faster than relying solely on browser simulators.
 
 #### Some event photos
-*Add your event photos here*  
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 1.5rem 0;">
+  <img src="/images/4-EventParticipated/4.2-Event2/1795860457422_192939739005777189_4149877939920958495_c2f1ec099be994b0621857ca63d87970.jpg" alt="Plushie shell and battery pack before assembling the micro:bit V2 inside" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.2-Event2/1795860457383_192939739005777189_4149877939920958495_e6b961e26c8c76eaf80405893473e322.jpg" alt="Finished smart teddy bear with embedded micro:bit V2" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.2-Event2/1795860457447_192939739005777189_4149877939920958495_ae793874ff44cf7f6bbed406463cf883.jpg" alt="Check-in selfie during the Smart Plushies for Children session" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+</div>
+
+> Overall, the session was a fun, meaningful, and practical hands-on experience combining creative hardware prototyping with simple AI/sensor logic for children’s smart toys.

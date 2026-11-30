@@ -1,58 +1,32 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Tuần 6: Backend Serverless với Lambda, API Gateway, Cognito & Step Functions
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Nắm vững cơ chế thực thi và tối ưu hiệu năng của điện toán phi máy chủ (Serverless) với AWS Lambda.
+* Thiết kế REST/HTTP API bảo mật và tự động mở rộng bằng Amazon API Gateway kết hợp xác thực Amazon Cognito.
+* Điều phối các quy trình xử lý backend nhiều bước có khả năng chịu lỗi bằng AWS Step Functions.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Học cơ chế bên trong AWS Lambda: vòng đời microVM, Cold Start vs Warm Start, mối liên hệ Memory và vCPU, Lambda Layer, Provisioned Concurrency <br> - Cấu hình Lambda Execution Role theo nguyên tắc ít quyền nhất | 19/10/2026 | 19/10/2026 | <https://000022.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/lambda/> |
+| 3 | - Tìm hiểu Amazon API Gateway: so sánh REST API và HTTP API, Lambda Proxy Integration, Stage, Throttling, CORS và Request Validation <br> - Phân biệt Edge-optimized, Regional và Private API Endpoint | 20/10/2026 | 20/10/2026 | <https://docs.aws.amazon.com/apigateway/> |
+| 4 | - Học Amazon Cognito: User Pools (đăng ký/đăng nhập, MFA, JWT ID/Access/Refresh token, OAuth 2.0) vs Identity Pools (cấp AWS credentials tạm thời) <br> - Cấu hình Cognito/JWT Authorizer trên API Gateway để bảo vệ API | 21/10/2026 | 21/10/2026 | <https://000081.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/cognito/> |
+| 5 | - **Thực hành:** Xây dựng Backend CRUD API Serverless gồm API Gateway + AWS Lambda + DynamoDB <br> - Tích hợp xác thực Amazon Cognito và kiểm thử gọi API với JWT Bearer Token qua Postman/`curl` | 22/10/2026 | 22/10/2026 | <https://000133.awsfcaj.com/vi/> <br> <https://000078.awsfcaj.com/vi/> |
+| 6 | - Tìm hiểu AWS Step Functions: ngôn ngữ ASL, Standard vs Express Workflow, các trạng thái Task/Choice/Parallel/Map, xử lý lỗi Retry & Catch <br> - Xây dựng workflow mẫu điều phối nhiều hàm Lambda và lưu trạng thái vào DynamoDB | 23/10/2026 | 23/10/2026 | <https://000047.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/step-functions/> |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện một backend CRUD API chuẩn Serverless (API Gateway + Lambda + DynamoDB) mà không cần vận hành hạ tầng server.
+* Tích hợp xác thực JWT qua Amazon Cognito User Pool, bảo vệ toàn bộ endpoint ghi/xóa dữ liệu ở API Gateway.
+* Nắm vững kỹ thuật giảm thiểu Cold Start cho Lambda (tối ưu dung lượng gói code, khởi tạo SDK client ngoài handler, cân chỉnh RAM hợp lý).
+* Biết cách tách nghiệp vụ phức tạp thành state machine bằng AWS Step Functions với cơ chế tự động thử lại và bắt lỗi rõ ràng.

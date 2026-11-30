@@ -1,57 +1,32 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 10: Data Engineering (Glue, Athena) & Generative AI with Amazon Bedrock
 
 ### Week 10 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand serverless Data Lake architectures on Amazon S3 with AWS Glue and Amazon Athena.
+* Explore streaming ingestion fundamentals using Amazon Kinesis Data Streams and Amazon Data Firehose.
+* Learn how to build Generative AI-powered backend features using Amazon Bedrock and AWS SDKs.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Study S3 Data Lake layering (Raw / Processed / Curated zones) and Apache Parquet columnar storage <br> - Learn AWS Glue components: Data Catalog, Glue Crawlers (schema inference), and PySpark Glue ETL Jobs | 16/11/2026 | 16/11/2026 | <https://000035.awsfcaj.com/> <br> <https://docs.aws.amazon.com/glue/> |
+| 3 | - Learn Amazon Athena: Serverless interactive SQL queries over S3, Partitioning & Compression to minimize data scanned <br> - Study real-time streaming pipelines with Amazon Kinesis Data Streams and Amazon Data Firehose to S3 | 17/11/2026 | 17/11/2026 | <https://000106.awsfcaj.com/> <br> <https://docs.aws.amazon.com/athena/> <br> <https://docs.aws.amazon.com/firehose/> |
+| 4 | - Study Generative AI on AWS with Amazon Bedrock: Foundation Models (Claude, Nova, Titan), Converse API, Token pricing <br> - Learn RAG (Retrieval-Augmented Generation) with Bedrock Knowledge Bases & Amazon Bedrock Guardrails | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 5 | - Practice calling Amazon Bedrock Converse API from a Python (`boto3`) / Node.js AWS Lambda backend handler <br> - Implement structured JSON prompt outputs, error/throttling retries, and basic token usage logging | 19/11/2026 | 19/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 6 | - **Practice:** Build an end-to-end mini analytics pipeline: ingest sample JSON telemetry into S3, run Glue Crawler + Glue ETL conversion to Parquet, query via Athena, and expose summary metrics via Lambda API | 20/11/2026 | 20/11/2026 | <https://000070.awsfcaj.com/> <br> <https://000106.awsfcaj.com/> |
 
 ### Week 10 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Understood how to organize a cost-effective S3 Data Lake and automate schema discovery with AWS Glue Crawlers.
+* Reduced Athena query scan size and execution cost by converting raw JSON records into partitioned Parquet files.
+* Gained hands-on experience invoking Foundation Models securely via Amazon Bedrock Converse API inside serverless Lambda backends.
+* Understood RAG architecture with Bedrock Knowledge Bases and safety filtering via Bedrock Guardrails for production AI applications.

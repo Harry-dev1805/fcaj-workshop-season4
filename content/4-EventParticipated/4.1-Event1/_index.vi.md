@@ -10,116 +10,80 @@ pre: " <b> 4.1. </b> "
 ⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
 {{% /notice %}}
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+# AWS Cloud and AI Day Hanoi - Watch Party: Ho Chi Minh City
 
-### Mục Đích Của Sự Kiện
+### Mục Đích Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+**AWS Cloud and AI Day Hanoi** là sự kiện miễn phí kéo dài một ngày, kết nối trực tiếp các lập trình viên, lãnh đạo CNTT và nhà ra quyết định doanh nghiệp với đội ngũ chuyên gia AWS cùng cộng đồng công nghệ. Thông qua các phiên thực hành, câu chuyện triển khai thực tế từ khách hàng và nội dung chuyên sâu, sự kiện tập trung vào **agentic AI, phân tích dữ liệu, chuyển dịch lên cloud (cloud migration), giải pháp theo ngành và phát triển ứng dụng hiện đại**.
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **H.E. Hoang Minh** – Deputy Minister of Science and Technology
+- **H.E. Jennifer Wicks** – U.S. Ambassador to Vietnam
+- **Dr. Werner Vogels** – CTO, Amazon.com
+- **Eric Yeo** – Country General Manager Malaysia, Vietnam, Indochina, AWS
+- **Mai Le** – Director of Product Management, Katalon
+- **Dr. Jens Lottner** – Chief Executive Officer, Techcombank
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Tầm Nhìn Mở Màn & Động Lực Chuyển Đổi Cloud – AI Tại Việt Nam
+- Xoay quanh chủ đề **“Why not make every idea possible?”**, phần phát biểu từ đại diện Chính phủ, Ngoại giao và lãnh đạo AWS (Thứ trưởng Hoàng Minh, Đại sứ Jennifer Wicks và ông Eric Yeo) nhấn mạnh tốc độ chuyển đổi số mạnh mẽ tại Việt Nam.
+- Khẳng định xu hướng các tổ chức đang chuyển dịch từ giai đoạn cloud migration và thử nghiệm GenAI ban đầu sang vận hành các hệ thống AI và ứng dụng cloud thực thụ ở quy mô sản xuất.
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+#### Keynote Của Dr. Werner Vogels: Agentic AI & Kỹ Sư Phần Mềm Hiện Đại
+- **Dr. Werner Vogels** (CTO, Amazon.com) chia sẻ về bước chuyển mình sang **Agentic AI** và cách các tác nhân AI tự chủ đang thay đổi quy trình phát triển phần mềm.
+- Nhấn mạnh hình mẫu **“renaissance developer”** — lập trình viên kết hợp nền tảng kiến trúc vững chắc với trợ lý AI để xây dựng, bảo mật và hiện đại hóa hệ thống hiệu quả hơn.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Phát Triển Ứng Dụng Hiện Đại, Cloud Migration & Phân Tích Dữ Liệu
+- Các phiên kỹ thuật chuyên sâu tập trung vào lộ trình dịch chuyển hệ thống cũ lên cloud (cloud migration), thiết kế ứng dụng cloud-native và xây dựng nền tảng **data analytics** phục vụ bài toán AI.
+- Chia sẻ các mô hình thực hành gắn kết giữa kiến trúc ứng dụng hiện đại, luồng xử lý dữ liệu mở rộng và quản trị doanh nghiệp.
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
-
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
-
-#### Domain-Driven Design (DDD)
-
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
-
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+#### Giải Pháp Ngành & Câu Chuyện Thực Tế Từ Khách Hàng
+- Các lãnh đạo doanh nghiệp và sản phẩm như **Dr. Jens Lottner** (CEO, Techcombank) và **Mai Le** (Director of Product Management, Katalon) chia sẻ kinh nghiệm thực tế khi ứng dụng cloud và AI vào lĩnh vực tài chính – ngân hàng cũng như phát triển phần mềm.
+- Song song với nội dung phát trực tiếp tại Watch Party TP.HCM là các phiên thảo luận cộng đồng và trao đổi case study ứng dụng theo từng ngành.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
+#### Agentic AI & Vai Trò Mới Của Lập Trình Viên
+- **Từ gợi ý code đến tác nhân AI (agents):** Các công cụ AI đang dịch chuyển từ hỗ trợ viết từng đoạn code sang hỗ trợ xuyên suốt quy trình thiết kế, kiểm thử, rà soát bảo mật và bảo trì.
+- **Nền tảng kỹ thuật vẫn là cốt lõi:** Kiến thức vững về kiến trúc cloud, bảo mật và thiết kế hệ thống vẫn là yếu tố quyết định để kỹ sư kiểm soát và đánh giá đúng kết quả do AI tạo ra.
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+#### Nền Tảng Dữ Liệu & Cloud Cho AI
+- **Dữ liệu là bước đi trước:** Để ứng dụng AI và phân tích dữ liệu hiệu quả, hệ thống cần có luồng thu thập, chuẩn hóa và quản trị dữ liệu sạch trước khi tính đến mô hình.
+- **Hiện đại hóa từng bước:** Quá trình chuyển dịch lên cloud (cloud migration) và nâng cấp ứng dụng nên thực hiện có lộ trình trên các dịch vụ AWS được quản lý để cân bằng giữa độ ổn định, bảo mật và công sức vận hành.
 
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+#### Góc Nhìn Từ Doanh Nghiệp
+- **Gắn với bài toán thực tế:** Chia sẻ từ các doanh nghiệp trong mảng ngân hàng và công cụ phần mềm cho thấy việc áp dụng cloud và AI chỉ hiệu quả khi gắn với mục tiêu vận hành cụ thể.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- **Thực hành thiết kế Backend:** Vận dụng các mô hình cloud-native và serverless đang học trong kỳ thực tập để giữ dịch vụ backend gọn gàng, bảo mật và tối ưu chi phí.
+- **Chú trọng luồng dữ liệu & log:** Tổ chức dữ liệu lưu trữ và logging có cấu trúc ngay từ đầu để thuận tiện cho việc theo dõi và phân tích sau này.
+- **Tận dụng trợ lý AI có kiểm soát:** Sử dụng công cụ AI để tăng tốc các tác vụ lặp lại và tra cứu lỗi, nhưng luôn tự kiểm tra kỹ logic, phân quyền IAM và thay đổi hạ tầng trước khi áp dụng.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Tham gia **AWS Cloud and AI Day Hanoi – Watch Party tại TP. Hồ Chí Minh** vào ngày 29/09/2026 là một dịp bổ ích giúp mình nhìn rộng hơn bức tranh thực tế về cách AWS và các doanh nghiệp tại Việt Nam đang triển khai cloud và AI.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+#### Theo dõi các phiên Keynote & Chia sẻ thực tế
+- Phần trình bày của **Dr. Werner Vogels** và lãnh đạo AWS về agentic AI giúp mình liên hệ rõ hơn những kiến thức nền tảng đang học ở chương trình thực tập với xu hướng phát triển phần mềm hiện nay.
+- Những chia sẻ từ đại diện **Techcombank** và **Katalon** mang lại góc nhìn thực tế về cách các đội ngũ kỹ thuật và sản phẩm ứng dụng cloud, AI vào hệ thống thật.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+#### Trao đổi tại Watch Party
+- Cùng theo dõi sự kiện với cộng đồng và các bạn cùng học tại TP.HCM giúp mình dễ dàng trao đổi ghi chú, hỏi đáp nhanh những khái niệm mới và hiểu rõ hơn cách các dịch vụ AWS kết hợp với nhau.
 
 #### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+- Muốn ứng dụng tốt các công nghệ mới như Agentic AI hay hiện đại hóa hệ thống thì vẫn phải bắt đầu từ nền tảng vững (mạng, IAM, dữ liệu sạch và kiểm soát chi phí).
+- Dù tham gia dưới hình thức Watch Party, việc ghi chép chọn lọc các bài toán thực tế và đánh đổi kiến trúc giúp mình có thêm định hướng rõ ràng hơn cho quá trình học backend và đồ án cuối kỳ.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 1.5rem 0;">
+  <img src="/images/4-EventParticipated/4.1-Event1/1795855019602_192939739005777189_4149877939920958495_ecfe99a16dffd96853eba34091c5f29d.jpg" alt="Ảnh check-in cùng thẻ tham dự AWS Cloud and AI Day Watch Party" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.1-Event1/1795855019644_192939739005777189_4149877939920958495_ed86e39792e7900b8ad87cb84a29fc04.jpg" alt="Phiên chia sẻ về Agentic AI trong quy trình phát triển phần mềm SDLC" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.1-Event1/1795855019662_192939739005777189_4149877939920958495_57ed7c538e1e5ef246bf935c3a214aee.jpg" alt="Phiên chia sẻ về Spec-driven development với Kiro và AI agents" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.1-Event1/1795855452049_192939739005777189_4149877939920958495_4500f56ee219daf9d1c0b3a0e4004a93.jpg" alt="Ảnh chụp kỷ niệm cùng mọi người tại Watch Party TP. Hồ Chí Minh" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+</div>
+
+> Tổng thể, buổi Watch Party đã mang lại cho mình cái nhìn thực tế và rõ ràng hơn về cách kiến trúc cloud, phân tích dữ liệu và AI đang được ứng dụng trong hệ sinh thái công nghệ tại Việt Nam.

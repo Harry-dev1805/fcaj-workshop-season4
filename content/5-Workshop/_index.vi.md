@@ -1,33 +1,34 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-11-30
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Triển khai Student Flea Market trên AWS: Kiến trúc Serverless & Bảo mật Edge
 
+Chào mừng bạn đến với bài thực hành triển khai hệ thống **Student Flea Market** — nền tảng chợ đồ cũ dành cho sinh viên theo kiến trúc Cloud-Native (`student-flea-market-be` dùng ASP.NET Core 8 và `student-flea-market-fe` dùng Next.js 16).
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+Workshop này hướng dẫn bạn từng bước dựng hạ tầng trên AWS bằng **AWS SAM** và **CloudFormation**, kết hợp kiểm tra trực quan từng dịch vụ trên **AWS Management Console**, tự động hóa CI/CD, kiểm thử toàn luồng (E2E) và dọn dẹp tài nguyên an toàn.
 
-#### Tổng quan
+### Điểm nổi bật trong kiến trúc
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+- **Phân phối Edge & Bảo vệ Origin:** **Amazon CloudFront** vừa phân phối ảnh WebP vừa đóng vai trò cổng công khai duy nhất cho `/api/*` và `/hubs/*`, được bảo vệ bởi **AWS WAF** (`us-east-1`) và khóa truy cập trực tiếp bằng header `X-Origin-Verify`.
+- **Media Pipeline trực tiếp lên S3:** Trình duyệt upload ảnh thẳng vào bucket **Amazon S3** riêng tư (`raw/`) thông qua presigned POST policy (hiệu lực 10 phút); hàm **AWS Lambda** (`ImageProcessor` dùng Magick.NET) tự động nén thành bản WebP `480px` và `1600px` tại `processed/`, đẩy lỗi xử lý vào **Amazon SQS**.
+- **Serverless API & Pooler ngoài VPC:** Toàn bộ ASP.NET Core 8 Web API chạy theo nhu cầu trên **AWS Lambda** sau **Amazon API Gateway HTTP API**, nạp secret lúc cold start từ **AWS Systems Manager Parameter Store** (`SecureString` + KMS) và kết nối **Supabase PostgreSQL** qua transaction pooler mà không cần NAT Gateway.
+- **Chat Realtime tùy chọn (ECS Fargate):** Stack `realtime` tùy chọn chạy chính container API đó (`linux/arm64`) trên **Amazon ECS Fargate** sau **Application Load Balancer (ALB)** phục vụ SignalR `/hubs/chat` khi demo, và tự chuyển về REST khi tắt để tiết kiệm chi phí.
+- **CI/CD không lưu Access Key:** **GitHub Actions** xác thực qua **AWS IAM OIDC** để kiểm thử, build và deploy backend; **Vercel** tự động triển khai giao diện Next.js static export.
+- **Giám sát, Kiểm toán & Tối ưu chi phí:** Tích hợp **Amazon CloudWatch** logs/alarms, **Amazon SNS** email, **AWS CloudTrail**, **IAM Access Analyzer** và **AWS Budgets**.
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+### Nội dung Workshop
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
-
-#### Nội dung
-
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+1. [Tổng quan & Kiến trúc](5.1-workshop-overview/)
+2. [Chuẩn bị (Prerequisites)](5.2-prerequisites/)
+3. [Pipeline ảnh & Lưu trữ (S3, Lambda, CloudFront)](5.3-media-pipeline/)
+4. [Database, Secrets & Serverless API](5.4-serverless-api/)
+5. [Bảo mật Edge với AWS WAF](5.5-edge-security/)
+6. [Xử lý Realtime tùy chọn (ECS Fargate & ALB)](5.6-realtime-compute/)
+7. [Tự động hóa CI/CD (GitHub OIDC & Vercel)](5.7-deployment-automation/)
+8. [Kiểm thử toàn luồng & Giám sát](5.8-end-to-end-testing/)
+9. [Dọn dẹp tài nguyên](5.9-cleanup/)

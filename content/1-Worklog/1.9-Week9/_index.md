@@ -1,57 +1,32 @@
 ---
 title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Week 9: Observability, Cloud Security & Well-Architected Cost Optimization
 
 ### Week 9 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Implement full-stack observability across backend workloads using Amazon CloudWatch, AWS X-Ray, and AWS CloudTrail.
+* Secure secrets, encryption keys, and public APIs using KMS, Secrets Manager, Parameter Store, and AWS WAF.
+* Apply the 6 pillars of the AWS Well-Architected Framework and cost-optimization tools in real projects.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Study Amazon CloudWatch: Metrics, Custom Metrics & Embedded Metric Format (EMF), Log Groups, CloudWatch Logs Insights queries, Dashboards, Metric/Composite Alarms <br> - Configure SNS email/Slack notifications when API 5xx errors or latency spike | 09/11/2026 | 09/11/2026 | <https://000008.awsfcaj.com/> <br> <https://docs.aws.amazon.com/cloudwatch/> |
+| 3 | - Learn Distributed Tracing with AWS X-Ray (Traces, Segments, Subsegments, Service Map) for Lambda/API Gateway/DynamoDB <br> - Study AWS CloudTrail (Management Events vs Data Events, Event History, S3 audit trail) for governance & troubleshooting | 10/11/2026 | 10/11/2026 | <https://000140.awsfcaj.com/> <br> <https://docs.aws.amazon.com/xray/> <br> <https://docs.aws.amazon.com/cloudtrail/> |
+| 4 | - Study AWS KMS (Symmetric/Asymmetric KMS Keys, envelope encryption, key policies) and Secrets Management (AWS Secrets Manager auto-rotation vs SSM Parameter Store) <br> - Overview of AWS WAF (Managed Rules, Rate Limiting), Amazon GuardDuty, and AWS Security Hub | 11/11/2026 | 11/11/2026 | <https://000033.awsfcaj.com/> <br> <https://000096.awsfcaj.com/> <br> <https://000026.awsfcaj.com/> <br> <https://docs.aws.amazon.com/kms/> <br> <https://docs.aws.amazon.com/secretsmanager/> |
+| 5 | - Review the 6 Pillars of the AWS Well-Architected Framework (Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability) <br> - Explore AWS Cost Explorer, AWS Budgets, Trusted Advisor, and Compute Savings Plans | 12/11/2026 | 12/11/2026 | <https://docs.aws.amazon.com/wellarchitected/> |
+| 6 | - **Practice:** Enable structured JSON logging + X-Ray active tracing on a Lambda API, run CloudWatch Logs Insights queries to inspect P95 latency <br> - Store database/API secrets in Secrets Manager and attach an AWS WAF Web ACL with rate-limiting rules | 13/11/2026 | 13/11/2026 | <https://000036.awsfcaj.com/> <br> <https://000096.awsfcaj.com/> <br> <https://000026.awsfcaj.com/> |
 
 ### Week 9 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Built actionable CloudWatch Dashboards and Alarms alongside structured JSON logs queried efficiently via CloudWatch Logs Insights.
+* Traced end-to-end request bottlenecks across API Gateway, Lambda, and downstream databases using AWS X-Ray Service Maps.
+* Eliminated hardcoded credentials by integrating AWS Secrets Manager and SSM Parameter Store with KMS encryption.
+* Applied Well-Architected best practices and AWS Cost Explorer checks to identify idle resources, right-size compute, and enforce WAF rate protection.

@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Tuần 7: Kiến trúc hướng sự kiện (SQS, SNS, EventBridge) & Container (Docker, ECR, ECS)
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Thiết kế hệ thống backend tách rời (decoupled) và chịu lỗi cao bằng Amazon SQS, SNS và EventBridge.
+* Đóng gói ứng dụng backend bằng Docker và quản lý image an toàn trên Amazon ECR.
+* Triển khai và tự động mở rộng microservice chạy container trên Amazon ECS với AWS Fargate.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Học Amazon SQS (hàng đợi Standard vs FIFO, Visibility Timeout, Long Polling, Dead-Letter Queue) và Amazon SNS (mô hình Pub/Sub fan-out) <br> - Thiết kế worker xử lý bất đồng bộ đảm bảo tính idempotent khi nhận lại message | 26/10/2026 | 26/10/2026 | <https://000077.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/sqs/> |
+| 3 | - Tìm hiểu Amazon EventBridge: Default/Custom Event Bus, Event Pattern lọc sự kiện theo JSON payload, EventBridge Pipes và Scheduler <br> - So sánh khi nào dùng SNS+SQS Fan-out và khi nào dùng EventBridge | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/eventbridge/> |
+| 4 | - Ôn tập tối ưu Docker: multi-stage `Dockerfile`, `.dockerignore`, chạy user không phải root, tối ưu layer cache <br> - **Thực hành:** Build image backend gọn nhẹ, đẩy lên Amazon ECR private và bật quét lỗ hổng image (Image Scanning) | 28/10/2026 | 28/10/2026 | <https://docs.aws.amazon.com/ecr/> |
+| 5 | - Học Amazon ECS & AWS Fargate: Cluster, Task Definition, Service, phân biệt Task Role và Task Execution Role, tích hợp ALB và Service Auto Scaling <br> - So sánh ECS EC2 Launch Type, ECS Fargate và tổng quan Amazon EKS | 29/10/2026 | 29/10/2026 | <https://000016.awsfcaj.com/vi/> <br> <https://docs.aws.amazon.com/ecs/> |
+| 6 | - **Thực hành:** Triển khai backend container từ ECR lên ECS Fargate phía sau ALB <br> - Tích hợp hàng đợi SQS + Dead-Letter Queue (DLQ) kết nối Lambda worker để xử lý tác vụ nền bất đồng bộ | 30/10/2026 | 30/10/2026 | <https://000067.awsfcaj.com/vi/> <br> <https://000083.awsfcaj.com/vi/> |
 
 ### Kết quả đạt được tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Tách được các tác vụ nặng ra khỏi luồng HTTP đồng bộ nhờ SQS kết hợp Dead-Letter Queue (DLQ) để giữ lại message lỗi phục vụ debug.
+* Nắm vững mô hình SNS fan-out và EventBridge routing để mở rộng hệ thống microservice mà không làm tăng phụ thuộc giữa các dịch vụ.
+* Đóng gói thành công backend bằng multi-stage Docker build, giảm kích thước image và đẩy lên kho riêng tư Amazon ECR.
+* Triển khai chạy ổn định dịch vụ container trên AWS Fargate sau ALB mà không cần tự quản lý hay vá lỗi máy chủ EC2 bên dưới.

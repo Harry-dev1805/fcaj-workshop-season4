@@ -1,125 +1,69 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Smart Plushies for Children
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+### Mục Đích Sự Kiện
 
-### Mục Đích Của Sự Kiện
-
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
-
-### Danh Sách Diễn Giả
-
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+**Smart Plushies for Children** (diễn ra vào **1:30 PM – 3:30 PM, Thứ Hai ngày 26/10/2026** tại **EC2 Tầng 36, tòa nhà Bitexco, TP. Hồ Chí Minh**) là buổi thực hành công nghệ sáng tạo (STEM / physical computing), hướng dẫn biến những chú gấu bông thông thường thành đồ chơi thông minh có khả năng tương tác với trẻ em thông qua bo mạch **BBC micro:bit V2**, công cụ **micro:bit CreateAI** và **Microsoft MakeCode**.
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Thiết Lập Phần Cứng & Nền Tảng (BBC micro:bit V2)
+- Tìm hiểu các thành phần tích hợp sẵn trên **BBC micro:bit V2** rất phù hợp để gắn vào gấu bông mà không cần đi dây phức tạp: **loa phát âm thanh (speaker)**, **logo cảm ứng điện dung**, **cảm biến gia tốc (accelerometer)**, **micro thu âm** và **ma trận LED 5×5**, cấp nguồn qua cáp USB khi thử nghiệm hoặc hộp pin rời khi đặt vào trong thú bông.
+- Tiếp cận công cụ **micro:bit CreateAI** (`createai.microbit.org`) để thu thập dữ liệu gia tốc theo từng cử chỉ (`Petting`, `Tapping`, `Resting`) và huấn luyện mô hình nhận diện chuyển động, kết hợp cùng **Microsoft MakeCode** (Blocks / JavaScript).
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+#### Lập Trình Tương Tác Cho Gấu Bông Thông Minh
+- Viết logic xử lý bằng MakeCode JavaScript để chú gấu phản hồi tự nhiên với từng hành động tương tác:
+  - **Xoa đầu (Petting):** Khi chạm vào logo cảm ứng vàng (`input.onLogoEvent(TouchButtonEvent.Touched)`), màn hình LED hiện mặt cười và phát tiếng cười khúc khích (`giggle`).
+  - **Gõ đầu (Tapping):** Khi cảm biến gia tốc nhận lực chấn động `3g` (`input.onGesture(Gesture.ThreeG)`), màn hình hiện mặt buồn và phát tiếng kêu `sad`.
+  - **Chào bằng giọng nói ("Hello!"):** Khi micro nghe thấy âm thanh lớn (`input.onSound(DetectedSound.Loud)`), đèn LED hiện chữ `"HI"` và phát tiếng chào `hello`.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
-
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
-
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
-
-#### Domain-Driven Design (DDD)
-
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
-
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+#### Gỡ Lỗi Thực Tế & Tinh Chỉnh Cảm Biến
+- **Quy trình nạp code `.hex` xuống mạch:** Nhận biết việc bấm **Download** trên MakeCode mới chỉ tải file `.hex` về máy; cần kết nối trực tiếp qua **WebUSB** (`Connect device`) hoặc kéo thả file `.hex` vào ổ đĩa `MICROBIT` và đợi đèn vàng phía sau nháy xong thì mạch mới chạy code mới.
+- **Xử lý vòng lặp tự phát âm thanh (Mic–Speaker Feedback Loop):** Do loa và micro trên micro:bit V2 đặt sát cạnh nhau, mạch ban đầu tự nghe lại tiếng kêu của chính mình và lặp vô tận. Đã khắc phục bằng cách thêm biến cờ `isBusy` kèm khoảng nghỉ `basic.pause(...)` sau khi phát âm thanh và nâng ngưỡng `input.setSoundThreshold(SoundThreshold.Loud, 160)` để lọc tạp âm phòng.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
+#### Cảm Biến Nhúng & Tư Duy Edge AI Cơ Bản
+- **Chọn đúng cảm biến cho từng hành vi:** Kết hợp cảm ứng điện dung cho thao tác vuốt nhẹ, gia tốc kế cho lực gõ và ngưỡng âm thanh cho tương tác giọng nói giúp trải nghiệm mượt mà và chính xác hơn.
+- **So sánh Rule-based vs ML:** Qua việc thử cả **micro:bit CreateAI** và lập trình sự kiện trực tiếp trên MakeCode, hiểu rõ khi nào chỉ cần ngưỡng cảm biến đơn giản và khi nào mô hình Machine Learning giúp phân biệt cử chỉ linh hoạt hơn.
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+#### Tư Duy Debug Phần Cứng Thực Tế
+- **Yếu tố vật lý ảnh hưởng trực tiếp tới code:** Chạy trên mạch thật phát sinh những tình huống trình mô phỏng không thấy như phản hồi âm thanh giữa loa và micro, tiếng ồn môi trường hay vị trí đặt mạch dưới lớp vải để cảm ứng vẫn nhạy.
+- **Dùng state guard tránh chồng chéo sự kiện:** Việc đặt cờ `isBusy` và thời gian nghỉ ngắn giúp các sự kiện cảm biến không kích hoạt đè lên nhau.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- **Tư duy lập trình hướng sự kiện (Event-driven):** Củng cố cách xử lý sự kiện bất đồng bộ, cơ chế chống lặp/debounce và quản lý trạng thái — áp dụng tương đồng từ vi điều khiển nhúng sang hệ thống backend IoT trên cloud.
+- **Hiểu rõ dữ liệu từ thiết bị biên (Edge/IoT):** Nắm được đặc thù lọc nhiễu và hiệu chỉnh cảm biến ở tầng phần cứng giúp thiết kế phần tiếp nhận và xử lý dữ liệu IoT phía backend thực tế hơn.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Tham gia buổi **Smart Plushies for Children** ngày 26/10/2026 là một trải nghiệm thực hành rất thú vị bên cạnh các bài lab cloud thường ngày — kết hợp giữa lắp ghép phần cứng, thử nghiệm nhanh và xử lý lỗi ngay tại chỗ.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+#### Trực tiếp làm việc với micro:bit V2
+- Bắt đầu từ một project trống trên MakeCode và nhanh chóng biến chú gấu bông thành sản phẩm tương tác được khi xoa đầu, gõ đầu hay nói chuyện mang lại cảm giác rất trực quan.
+- Việc chuyển đổi linh hoạt giữa giao diện **Blocks** và **JavaScript** trên MakeCode giúp thử nghiệm nhanh các tham số cảm biến và sửa lỗi thuận tiện.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+#### Khoảnh khắc debug đáng nhớ
+- Điểm ấn tượng nhất là lúc tìm ra nguyên nhân gấu bông tự phát tiếng liên tục dù chưa chạm vào — phát hiện ra hiện tượng micro tự thu lại tiếng từ loa sát bên và giải quyết gọn bằng biến `isBusy` cùng ngưỡng âm lượng `160`.
 
 #### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+- Ngay cả một project nhúng nhỏ cũng cần chú ý kỹ tới môi trường vật lý xung quanh (độ ồn phòng, độ dày lớp vải chỗ đặt cảm ứng và bước nạp firmware `.hex`).
+- Kiểm thử sớm trên thiết bị thật giúp phát hiện lỗi thực tế nhanh hơn nhiều so với chỉ chạy thử trên trình mô phỏng.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 1.5rem 0;">
+  <img src="/images/4-EventParticipated/4.2-Event2/1795860457422_192939739005777189_4149877939920958495_c2f1ec099be994b0621857ca63d87970.jpg" alt="Vỏ gấu bông và pin trước khi lắp đặt micro:bit V2 vào bên trong" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.2-Event2/1795860457383_192939739005777189_4149877939920958495_e6b961e26c8c76eaf80405893473e322.jpg" alt="Chú gấu bông thông minh sau khi hoàn thiện lắp mạch micro:bit V2" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+  <img src="/images/4-EventParticipated/4.2-Event2/1795860457447_192939739005777189_4149877939920958495_ae793874ff44cf7f6bbed406463cf883.jpg" alt="Ảnh chụp kỷ niệm tại buổi Smart Plushies for Children" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+</div>
+
+> Tổng thể, đây là một buổi hoạt động thực hành vui, ý nghĩa và thiết thực, kết nối giữa lập trình phần cứng sáng tạo và tư duy AI/cảm biến đơn giản cho đồ chơi thông minh dành cho trẻ em.
