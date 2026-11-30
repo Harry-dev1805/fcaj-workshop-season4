@@ -1,6 +1,6 @@
-baseURL = "https://workshop-sample.awsfcaj.com/"
+baseURL = "https://harry-dev1805.github.io/fcaj-workshop-season4/"
 relativeURLs = false
-canonifyURLs = false
+canonifyURLs = true
 defaultContentLanguage = "en"
 
 # Change the default theme to be use when building the site with Hugo
