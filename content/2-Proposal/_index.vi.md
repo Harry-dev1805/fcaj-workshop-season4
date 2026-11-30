@@ -65,7 +65,7 @@ Dự án triển khai trên tài khoản AWS gói Free với ngân sách **$170 
 
 ### 3. Kiến trúc giải pháp
 
-![Sơ đồ kiến trúc giải pháp Student Flea Market](/images/2-Proposal/architecture.png)
+![Sơ đồ kiến trúc giải pháp Student Flea Market](/images/2-Proposal/architecture-clean.png)
 
 #### Sơ đồ luồng hệ thống
 

@@ -65,7 +65,7 @@ As a student capstone deployed on an AWS Free Tier account with **$170 credit** 
 
 ### 3. Solution Architecture
 
-![Student Flea Market Solution Architecture](/images/2-Proposal/architecture.png)
+![Student Flea Market Solution Architecture](/images/2-Proposal/architecture-clean.png)
 
 #### System Architecture Flow
 

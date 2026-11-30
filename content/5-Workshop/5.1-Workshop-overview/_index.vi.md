@@ -10,7 +10,7 @@ pre: " <b> 5.1. </b> "
 
 **Student Flea Market** tách bạch các stack serverless cốt lõi chạy thường trực (`media`, `api`, `edge`) khỏi các stack phục vụ trình diễn tùy chọn (`realtime`, `build`), giữ chi phí khi nhàn rỗi ở mức tối thiểu mà vẫn đảm bảo bảo mật và giám sát chuẩn doanh nghiệp.
 
-![Sơ đồ kiến trúc Student Flea Market](/images/2-Proposal/architecture.png)
+![Sơ đồ kiến trúc Student Flea Market](/images/2-Proposal/architecture-clean.png)
 
 <!-- Placeholder: chèn thêm sơ đồ workshop chi tiết nếu upload vào static/images/5-Workshop/ -->
 

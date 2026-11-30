@@ -10,7 +10,7 @@ pre: " <b> 5.1. </b> "
 
 **Student Flea Market** separates core always-needed serverless workloads (`media`, `api`, `edge`) from optional demo workloads (`realtime`, `build`), keeping idle costs near zero while preserving enterprise-grade security and observability.
 
-![Student Flea Market Solution Architecture](/images/2-Proposal/architecture.png)
+![Student Flea Market Solution Architecture](/images/2-Proposal/architecture-clean.png)
 
 <!-- Placeholder: add additional high-resolution workshop overview diagram if uploaded to static/images/5-Workshop/ -->
 
